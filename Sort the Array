@@ -39,6 +39,8 @@ class Main {
 
 // Approach 2:- 
 // Corrected Code 
+// T.C. - O(n2) worst, O(n) best when all added at last
+// S.C. - O(n) as depth is n
 
 // Function	Core responsibility
 // sort()	Make the smaller ArrayList sorted before inserting the removed element.
