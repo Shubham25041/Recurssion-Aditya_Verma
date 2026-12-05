@@ -1,0 +1,88 @@
+import java.util.*;
+
+// Approach 1 :-
+// Mistakes 
+// 1. Wrong way of initializing array
+// 2. In sort function there is no base case, why sort(arr) before insert
+// 3. In insert we inserting element e1 suddently are inserting element e2 and we lose the track of e1. Why arr.add(temp1);
+
+class Main {
+
+    private static void insert(ArrayList<Integer> arr, int temp){
+        if(arr.size() == 0 || arr.get(arr.size() - 1) <= temp){
+            arr.add(temp);
+            return;
+        }
+
+        int temp1 = arr.get(arr.size()-1);
+        arr.remove(arr.size()-1);
+        insert(arr, temp1);
+    }
+
+    private static void sort(ArrayList<Integer> arr){
+        int temp = arr.get(arr.size()-1);
+        arr.remove(arr.size()-1);
+
+        insert(arr,temp);
+    }
+    
+    public static void main(String[] args) {
+        ArrayList<Integer> arr = new ArrayList<>(List.of(3,5,1,2,4));
+
+        sort(arr);
+
+        for(int i=0; i<arr.size(); i++){
+            System.out.println(arr.get(i));
+        }
+    }
+}
+
+// Approach 2:- 
+// Corrected Code 
+
+// Function	Core responsibility
+// sort()	Make the smaller ArrayList sorted before inserting the removed element.
+// insert()	Find the correct position for the removed element while preserving larger elements.
+
+// And remember this:
+// - temp = Element we are trying to insert.
+// - temp1 = Element temporarily removed to make space for temp.
+
+import java.util.*;
+
+class Main {
+
+    private static void insert(ArrayList<Integer> arr, int temp){
+        if(arr.size() == 0 || arr.get(arr.size() - 1) <= temp){
+            arr.add(temp);
+            return;
+        }
+
+        int temp1 = arr.get(arr.size()-1);
+        arr.remove(arr.size()-1);
+        insert(arr, temp);
+
+        arr.add(temp1);
+    }
+
+    private static void sort(ArrayList<Integer> arr){
+        if(arr.size() <= 1) return;
+        
+        int temp = arr.get(arr.size()-1);
+        arr.remove(arr.size()-1);
+
+        sort(arr);
+
+        insert(arr,temp);
+    }
+    
+    public static void main(String[] args) {
+        ArrayList<Integer> arr = new ArrayList<>(List.of(3,5,1,2,4));
+
+        sort(arr);
+
+        for(int i=0; i<arr.size(); i++){
+            System.out.println(arr.get(i));
+        }
+    }
+}
