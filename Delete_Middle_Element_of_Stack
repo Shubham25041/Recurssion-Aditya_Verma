@@ -32,3 +32,60 @@ class Main {
       
     }
 }
+
+
+// Approach 2 
+// Recurssion
+// T.C. - O(n)
+// S.C. - O(n), Every recurssive call occupy stack frame, Maximum depth is n. So, O(n)
+
+import java.util.*;
+
+class Main {
+
+    private static void remove(Stack<Integer> st, int mid){
+      if(st.size() == mid){
+        st.pop();
+        return;
+      }
+
+      int temp = st.pop();
+      
+      remove(st, mid);
+
+      st.push(temp);
+    }
+    
+    public static void main(String[] args) {
+        Stack<Integer> st = new Stack<>();
+        st.addAll(List.of(3,1,5,2,4));
+        int n = st.size();
+        int mid = n/2 + 1;
+
+        remove(st, mid);
+
+        while(!st.isEmpty()){
+          System.out.println(st.pop());
+        }
+    }
+}
+
+// Approach 3 :-
+// S.C. - O(n) 
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Stack<Integer> st = new Stack<>();
+        st.addAll(List.of(3, 1, 5, 2, 4));
+
+        int n = st.size();
+        int mid = (n - 1) / 2;
+
+        st.remove(mid);
+
+        System.out.println(st);
+    }
+}
