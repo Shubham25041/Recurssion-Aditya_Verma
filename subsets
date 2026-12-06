@@ -1,0 +1,71 @@
+// Approach 1:- wrong
+// Here the problem is we are creating new temp each time. So, we are adding only element to it. 
+// temp is an ArrayList object. When you add it to ans, Java stores a reference to that same object. It doesn't create another ArrayList.
+// For example:
+// List<Integer> temp = new ArrayList<>();
+// ans.add(temp);
+// temp.add(1);
+// Now ans contains [1], even though you added temp when it was empty!
+
+class Solution {
+
+    private List<List<Integer>> solve(int[] nums, int index, List<List<Integer>> ans){
+        if(index == nums.length){
+            ArrayList<Integer> temp1 = new ArrayList<>();
+            ans.add(temp1);
+            return ans;
+        }
+
+        // Don't Add
+        solve(nums, index+1, ans);
+
+        // Add
+        List<Integer> temp = new ArrayList<>();
+        temp.add(nums[index]);
+        ans.add(temp);
+        solve(nums, index+1, ans);
+
+        return ans;
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>(); 
+
+        solve(nums, 0, ans);
+
+        return ans;
+    }
+}
+
+// Approach 2:- 
+// ans.add(new ArrayList<>(temp)); Because when we add temp directly we are passing the reference of temp to ans. 
+// temp.remove(temp.size()-1); While backtracking it's important to remove the last element
+
+class Solution {
+
+    private List<List<Integer>> solve(int[] nums, int index, List<Integer>temp, List<List<Integer>> ans){
+        if(index == nums.length){
+            ans.add(new ArrayList<>(temp));
+            return ans;
+        }
+
+        // Don't Add
+        solve(nums, index+1, temp, ans);
+
+        // Add
+        temp.add(nums[index]);
+        solve(nums, index+1, temp, ans);
+        temp.remove(temp.size()-1);
+
+        return ans;
+    }
+
+    public List<List<Integer>> subsets(int[] nums) {
+        List<List<Integer>> ans = new ArrayList<>(); 
+        List<Integer> temp = new ArrayList<>();
+
+        solve(nums, 0, temp, ans);
+
+        return ans;
+    }
+}
