@@ -1,0 +1,143 @@
+// Approach 1 :-
+// I thought this one is correct but it is not it restores the original order
+
+import java.util.*;
+
+class Main {
+
+    public static void remove(Stack<Integer> st){
+      if(st.isEmpty()){
+        return;
+      }
+
+      int temp = st.pop();
+
+      remove(st);
+
+      st.push(temp);
+    }
+    
+    public static void main(String[] args) {
+        Stack<Integer> st = new Stack<>();
+        st.addAll(List.of(1, 2, 3, 4, 5));
+
+        remove(st);
+
+        while(!st.isEmpty()){
+          System.out.println(st.pop());
+        }
+    }
+}
+
+
+// Approach 2 :-
+// I am inserting the removed element at bottom before reversing the remaining stack. 
+// 1. pop(5) -> 1,2,3,4
+// 2. insertAtBottom(5) -> 5,1,2,3,4
+// 3. pop(4) -> 5,1,2,3
+// 4. insertAtBottom(4) -> 4,5,1,2,3
+// Eventually here also we are restoring the original order
+
+
+import java.util.*;
+
+class Main {
+
+    public static void insertAtBottom(Stack<Integer> st, int temp){
+      if(st.isEmpty()){
+        st.push(temp);
+        return;
+      }
+
+      int temp1 = st.pop();
+
+      insertAtBottom(st, temp);
+
+      st.push(temp1);
+    }
+
+    public static void remove(Stack<Integer> st){
+      if(st.isEmpty()){
+        return;
+      }
+
+      int temp = st.pop();
+
+      insertAtBottom(st, temp);
+
+      remove(st);
+    }
+    
+    public static void main(String[] args) {
+        Stack<Integer> st = new Stack<>();
+        st.addAll(List.of(1, 2, 3, 4, 5));
+
+        remove(st);
+
+        while(!st.isEmpty()){
+          System.out.println(st.pop());
+        }
+    }
+}
+
+// Approach 3 :-
+// remove(), temp - 5
+// remove(), temp - 4
+// remove(), temp - 3
+// remove(), temp - 2
+// remove(), temp - 1
+// remove(), Base Condition stack is empty
+// insert(1), st(1)
+// insert(2), st(2,1)
+// insert(3), CurrentStack(2,1)
+// pop(2), st(1)
+// pop(1), st()
+// Insert(3), st(3)
+// Restore(2), st(3,2)
+// Restore(1), st(3,2,1)
+
+import java.util.*;
+
+class Main {
+
+    public static void insertAtBottom(Stack<Integer> st, int temp){
+      if(st.isEmpty()){
+        st.push(temp);
+        return;
+      }
+
+      int temp1 = st.pop();
+
+      insertAtBottom(st, temp);
+
+      st.push(temp1);
+    }
+
+    public static void remove(Stack<Integer> st){
+      if(st.isEmpty()){
+        return;
+      }
+
+      int temp = st.pop();
+
+      remove(st);
+
+      insertAtBottom(st, temp);
+    }
+    
+    public static void main(String[] args) {
+        Stack<Integer> st = new Stack<>();
+        st.addAll(List.of(1, 2, 3, 4, 5));
+
+        for (int i = st.size() - 1; i >= 0; i--) {
+          System.out.print(st.get(i) + " ");
+        }
+        System.out.println();
+
+        remove(st);
+
+        while(!st.isEmpty()){
+          System.out.print(st.pop() + " ");
+        }
+    }
+}
