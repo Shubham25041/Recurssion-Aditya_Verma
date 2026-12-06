@@ -1,0 +1,79 @@
+// subsets II (Here we don't include the duplicate elements)
+// Approach 1:-
+// Sorting here ensures identical subsets have the same element order
+// HashSet eliminated duplicate list
+
+class Solution {
+
+    private void solve(int[] nums, int index, List<Integer> temp, Set<List<Integer>> st){
+        if(index == nums.length){
+            st.add(new ArrayList<>(temp));
+            return;
+        }
+
+        // Don't Include
+        solve(nums, index+1, temp, st);
+
+        // Include
+        temp.add(nums[index]);
+        solve(nums, index+1, temp, st);
+        temp.remove(temp.size()-1);
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+        Arrays.sort(nums);
+
+        Set<List<Integer>> st = new HashSet<>();
+        List<Integer> temp =  new ArrayList<>();
+
+        solve(nums, 0, temp, st);
+
+        return new ArrayList<>(st);
+    }
+}
+
+// Approach 2:-
+// We are adding some additional lines in Don't include part to avoid generating the same subset through different decision path
+
+class Solution {
+
+    private void solve(int[] nums, int index,
+                       List<Integer> temp,
+                       List<List<Integer>> ans) {
+
+        if(index == nums.length) {
+            ans.add(new ArrayList<>(temp));
+            return;
+        }
+
+        // Don't Include: Skip duplicate elements
+        int next = index + 1;
+
+        while(next < nums.length && nums[next] == nums[index]) {
+            next++;
+        }
+
+        solve(nums, next, temp, ans);
+
+        // Include
+        temp.add(nums[index]);
+
+        solve(nums, index + 1, temp, ans);
+
+        // Backtracking
+        temp.remove(temp.size() - 1);
+    }
+
+    public List<List<Integer>> subsetsWithDup(int[] nums) {
+
+        Arrays.sort(nums);
+
+        List<List<Integer>> ans = new ArrayList<>();
+        List<Integer> temp = new ArrayList<>();
+
+        solve(nums, 0, temp, ans);
+
+        return ans;
+    }
+}
+
