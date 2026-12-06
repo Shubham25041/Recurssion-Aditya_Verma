@@ -1,0 +1,49 @@
+// Approach 1 :-
+// Wrong maxTerms as 2*n it should be 2^n-1
+// Wrong mid as maxTerms/2 it should be 2^n-2
+// missing return in both the recurssive call
+// In java we don't use ! for inversion. Like we use it but ! is used on boolean values but here out input is integer. 
+
+class Solution {
+    public int kthGrammar(int n, int k) {
+        if(n == 1){
+            return 0;
+        }
+
+        int maxTerms = Math.power(2,n-1); // Wrong 2*n
+        int mid = Math.power(2,n-2);  // Wrong maxTerms/2
+
+        if(k <= mid){
+            kthGrammar(n-1, k);
+        }
+        else{
+            !kthGrammar(n-1, k-mid);
+        }
+    }
+}
+
+// Approach 2 :-
+// 1 - kthGrammer(n-1, k-mid); as our only output here is 0/1
+// x=0, 1-x = 1
+// x=1, 1-x = 0
+// We are writing return here becuause our return type here is int
+// See the tab for detailed explanation.
+
+
+class Solution {
+    public int kthGrammar(int n, int k) {
+        if(n == 1){
+            return 0;
+        }
+
+        int maxTerms = (int) Math.pow(2,n-1); 
+        int mid = (int) Math.pow(2,n-2); 
+
+        if(k <= mid){
+            return kthGrammar(n-1, k);
+        }
+        else{
+            return 1 - kthGrammar(n-1, k-mid);
+        }
+    }
+}
