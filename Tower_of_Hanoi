@@ -1,0 +1,66 @@
+// Approach 1
+// Well written and well explained.
+// T.C. - 2^n (At each level 2^n calls)
+// S.C. - O(n) (Maximum required depth is n+1)
+// Total Disk movement - 2^n - 1
+
+import java.util.*;
+
+class Main {
+
+    public static int solve(int n, int source, int helper, int destination) {
+
+        if(n == 0) {
+            return 0;
+        }
+
+        int moves = 0;
+
+        // Step 1: Move n-1 disks from Source to Helper
+        moves += solve(n-1, source, destination, helper);
+
+        // Step 2: Move the largest disk from Source to Destination
+        System.out.println("Moving disk " + n + " from " 
+                           + source + " to " + destination);
+        moves += 1;
+
+        // Step 3: Move n-1 disks from Helper to Destination
+        moves += solve(n-1, helper, source, destination);
+
+        return moves;
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the no. of Disks: ");
+        int n = sc.nextInt();
+
+        int res = solve(n, 1, 2, 3);
+
+        System.out.println("Total moves: " + res);
+    }
+}
+
+
+// Approach 2 
+// gfg 
+
+class Solution {
+    public int towerOfHanoi(int n, int from, int to, int aux) {
+
+        if(n == 0) return 0;
+
+        // Step 1: Move n-1 disks from source to auxillary
+        int first = towerOfHanoi(n-1, from, aux, to);
+
+        // Step 2: Move the largest disk
+        int move = 1;
+
+        // Step 3: Move n-1 disks from auxiliary to destination
+        int second = towerOfHanoi(n-1, aux, to, from);
+
+        return first+move+second;
+    }
+}
