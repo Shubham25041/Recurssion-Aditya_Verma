@@ -1,0 +1,40 @@
+// Approach 1 :-
+// There was a silly mistake I was checking 'a' 'z' twice
+class Solution {
+
+    private void permute(String s, ArrayList<String> ans, ArrayList<String> temp, int index){
+        if(index == s.length()){
+            ans.add(String.join("", temp));
+            return;
+        }
+
+        Character ch = s.charAt(index);
+
+        if(('a' <= ch && ch <= 'z') || ('a' <= ch && ch <= 'z')){
+            // Upper
+            temp.add(String.valueOf(ch).toUpperCase());
+            permute(s, ans, temp, index+1);
+            temp.remove(temp.size()-1);
+
+            // Lower
+            temp.add(String.valueOf(ch).toLowerCase());
+            permute(s, ans, temp, index+1);
+            temp.remove(temp.size()-1);
+        }
+        else{
+            temp.add(String.valueOf(ch));
+            permute(s, ans, temp, index+1);
+            temp.remove(temp.size()-1);
+        }
+    }
+
+    public List<String> letterCasePermutation(String s) {
+        ArrayList<String> ans = new ArrayList<>();
+        ArrayList<String> temp = new ArrayList<>();
+
+        permute(s, ans, temp, 0);
+
+        return ans;
+
+    }
+}
