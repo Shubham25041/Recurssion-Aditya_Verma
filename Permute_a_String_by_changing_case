@@ -1,0 +1,51 @@
+// Approach 1 and a bit of notes in tab
+
+import java.util.*;
+
+public class Main {
+
+    private static void permute(String input,
+                                ArrayList<String> ans,
+                                ArrayList<String> temp,
+                                int index) {
+
+        // Base condition
+        if(index == input.length()) {
+            ans.add(String.join("", temp));
+            return;
+        }
+
+        char ch = input.charAt(index);
+
+        // Capital letter
+        temp.add(String.valueOf(Character.toUpperCase(ch)));
+
+        permute(input, ans, temp, index + 1);
+
+        // Backtracking
+        temp.remove(temp.size() - 1);
+
+
+        // Small letter
+        temp.add(String.valueOf(Character.toLowerCase(ch)));
+
+        permute(input, ans, temp, index + 1);
+
+        // Backtracking
+        temp.remove(temp.size() - 1);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String input = sc.nextLine();
+
+        ArrayList<String> ans = new ArrayList<>();
+        ArrayList<String> temp = new ArrayList<>();
+
+        permute(input, ans, temp, 0);
+
+        System.out.println(ans);
+    }
+}
