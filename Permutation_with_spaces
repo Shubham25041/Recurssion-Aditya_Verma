@@ -1,0 +1,122 @@
+// Approach 1 
+
+import java.util.*;
+
+class Solution {
+
+    private void Permute(String s, ArrayList<String> ans,
+                         int index, ArrayList<String> temp) {
+
+       
+        if(index == s.length()) {
+
+            StringBuilder sb = new StringBuilder();
+
+            // Visit every element of temp and append it.
+            for(String element : temp) {
+                sb.append(element);
+            }
+
+            // Convert StringBuilder into String and save it.
+            ans.add(sb.toString());
+
+            return;
+        }
+
+
+       
+        String current = String.valueOf(s.charAt(index));
+
+
+        
+        temp.add(" ");
+        temp.add(current);
+
+        Permute(s, ans, index + 1, temp);
+
+
+        
+        temp.remove(temp.size() - 1);
+        temp.remove(temp.size() - 1);
+
+
+        temp.add(current);
+
+        Permute(s, ans, index + 1, temp);
+
+
+        temp.remove(temp.size() - 1);
+    }
+
+
+    public ArrayList<String> permutation(String s) {
+
+        // Stores all completed permutations.
+        ArrayList<String> ans = new ArrayList<>();
+
+        // Stores the permutation currently being constructed.
+        ArrayList<String> temp = new ArrayList<>();
+
+        // Handle empty input.
+        if(s == null || s.isEmpty()) {
+            return ans;
+        }
+
+       
+        temp.add(String.valueOf(s.charAt(0)));
+
+        // Start recursion from the second character.
+        Permute(s, ans, 1, temp);
+
+        return ans;
+    }
+}
+
+
+/*
+ * DRY RUN:
+ *
+ * Input: "ABC"
+ *
+ * Initially:
+ * temp = ["A"]
+ *
+ * Character B:
+ *
+ * Choice 1: Add space
+ * temp = ["A", " ", "B"]
+ *
+ *     Character C:
+ *     Choice 1: Add space -> "A B C"
+ *     Choice 2: No space  -> "A BC"
+ *
+ * Choice 2: Don't add space before B
+ * temp = ["A", "B"]
+ *
+ *     Character C:
+ *     Choice 1: Add space -> "AB C"
+ *     Choice 2: No space  -> "ABC"
+ *
+ * OUTPUT:
+ *
+ * ["A B C", "A BC", "AB C", "ABC"]
+ *
+ * TOTAL PERMUTATIONS:
+ *
+ * There are N-1 positions where we can choose
+ * whether to insert a space or not.
+ *
+ * Total = 2^(N-1)
+ *
+ *
+ * COMPLEXITY:
+ *
+ * Time Complexity: O(N * 2^(N-1))
+ * We generate 2^(N-1) strings and each requires O(N)
+ * time to construct.
+ *
+ * Auxiliary Space: O(N)
+ * Recursion depth and current temp list are O(N).
+ *
+ * Output Space: O(N * 2^(N-1))
+ */
